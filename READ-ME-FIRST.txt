@@ -1,0 +1,26 @@
+Core Framework (self-hosted) __VERSION__
+
+A visual builder for CSS design systems (colours, type, spacing,
+components), with a database that keeps all your frameworks.
+
+1. Install Docker Desktop
+   https://www.docker.com/products/docker-desktop/
+   Open it once and wait until it says Docker is running.
+
+2. Start it
+   Open Terminal, drag this folder onto it after typing "cd ", press
+   Return, then run:
+
+     ./scripts/start.sh
+
+   The first start downloads and builds everything (about 5 minutes).
+
+3. Open http://localhost:4340
+
+   - "New framework" creates one and opens the editor. Use the editor's
+     "Save changes" button to store it.
+   - "Frameworks" (top left in the editor) goes back to the list.
+   - The "..." menu on each framework renames, duplicates or deletes it.
+
+Your frameworks are stored in Docker on your computer. To stop:
+"docker compose stop". To delete everything: "docker compose down -v".

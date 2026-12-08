@@ -1,0 +1,11 @@
+# Secrets and local data
+.env
+.env.*
+!.env.example
+*.sql.gz
+*.dump
+supabase/data/
+
+# OS / tooling
+.DS_Store
+node_modules/

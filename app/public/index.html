@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frameworks · Core Framework</title>
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#1b1e26" />
+    <link rel="icon" href="/assets/images/favicon/favicon.ico" />
+    <script>
+      // Same setting as the editor ("themeMode"), so both always match. Dark unless Light was chosen.
+      try {
+        const t = JSON.parse(localStorage.getItem('themeMode') || '"dark"');
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <link rel="stylesheet" href="/library.css" />
+    <script type="module" src="/library.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- Library -->
+    <div id="library-view">
+      <header class="top">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <span>Core Framework</span>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode"></button>
+          <button type="button" class="btn btn-primary" data-action="new" aria-label="New framework">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            New<span class="wide-only"> framework</span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="library" tabindex="-1">
+        <div class="library-head">
+          <div>
+            <h1>Frameworks</h1>
+            <p class="sub" id="summary" aria-live="polite">Loading…</p>
+          </div>
+          <div class="tools" id="tools" hidden>
+            <label class="search">
+              <span class="visually-hidden">Search frameworks</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+              <input type="search" id="search" placeholder="Search…" autocomplete="off" spellcheck="false" />
+            </label>
+            <label class="select">
+              <span class="visually-hidden">Sort by</span>
+              <select id="sort">
+                <option value="updated">Last edited</option>
+                <option value="name">Name A–Z</option>
+                <option value="created">Newest first</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="error" class="notice" role="alert" hidden></div>
+        <ul class="list" id="list" aria-label="Frameworks"></ul>
+
+        <div class="empty" id="empty" hidden>
+          <svg class="empty-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="4"/><rect x="3" y="13" width="8" height="8" rx="4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <h2>No frameworks yet</h2>
+          <p>Create one to set up colors, type, spacing and components. Every save is stored in your database.</p>
+          <button type="button" class="btn btn-primary" data-action="new">New framework</button>
+        </div>
+        <p class="empty-search" id="no-results" hidden>No frameworks match “<span></span>”.</p>
+      </main>
+    </div>
+
+    <!-- Editor -->
+    <div id="editor-view" hidden>
+      <header class="editor-bar">
+        <a class="back" href="#/" data-action="back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Frameworks</span>
+        </a>
+        <span class="divider" aria-hidden="true"></span>
+        <h1 class="editor-name" id="editor-name"></h1>
+        <button type="button" class="icon-btn small" data-action="rename-current" aria-label="Rename framework" title="Rename">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>
+        </button>
+        <span class="save-state" id="save-state" aria-live="polite"></span>
+      </header>
+      <iframe id="editor-frame" title="Core Framework editor"></iframe>
+    </div>
+
+    <!-- Name dialog (new / rename / duplicate) -->
+    <dialog class="dialog" id="name-dialog" aria-labelledby="name-title">
+      <form method="dialog" id="name-form">
+        <h2 id="name-title">New framework</h2>
+        <label class="field">
+          <span>Name</span>
+          <input id="name-input" name="name" required maxlength="120" autocomplete="off" spellcheck="false" />
+        </label>
+        <p class="field-error" id="name-error" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" value="cancel" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="name-submit">Create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Delete dialog -->
+    <dialog class="dialog" id="delete-dialog" aria-labelledby="delete-title">
+      <form method="dialog" id="delete-form">
+        <h2 id="delete-title">Delete framework?</h2>
+        <p class="dialog-text">“<strong id="delete-name"></strong>” and all its saved settings will be removed from the database. This can’t be undone.</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+          <button type="submit" class="btn btn-danger" value="confirm">Delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  </body>
+</html>
