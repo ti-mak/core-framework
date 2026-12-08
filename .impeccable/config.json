@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-08T06:31:14.337Z",
+        "reason": "Claude: deliberate, matches the bundled Core Framework editor's own font (Inter Variable) so library and editor read as one product"
+      }
+    ]
+  }
+}

@@ -10,8 +10,8 @@
 
 :root {
   --font: 'Inter Variable', Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --primary: #5c68f9;
-  --primary-hover: #6f7afa;
+  --primary: #4f5bf0; /* white text on it: 5.1:1 */
+  --primary-hover: #4350e6;
   --on-primary: #fff;
   --focus: #929afd;
   --radius: 0.5rem;
