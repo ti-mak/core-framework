@@ -4,6 +4,10 @@ Run your own copy of [Core Framework](https://github.com/CoreBunch/Core-Framewor
 
 > The Core Framework editor is made by CoreBunch. This repo is an unofficial setup that packages it with a library page and a database.
 
+![The Core Framework editor with a sample framework open](docs/editor.png)
+
+![The library page listing four sample frameworks](docs/library.png)
+
 ## What you get
 
 - **The library**, at http://localhost:4340: create, rename, duplicate, delete and open frameworks.
